@@ -6,13 +6,14 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=7cd48f3e9929">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=0c7553539ff3">
 </head>
 <body data-state="loading">
 <main id="theatre">
 <div id="world">
 <canvas id="stage" width="1600" height="900" aria-label="An và ba thế giới trong cuốn sách bí ẩn"></canvas>
 <div id="shade"></div>
+<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=ff46493f018d"></video>
 <header id="toolbar">
   <button id="back" hidden aria-label="Về màn hình đầu" title="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></button>
   <div id="stats" hidden><span id="sparks"></span><span id="hearts" aria-label="Lượt bảo vệ"></span><span id="buff"></span></div>
@@ -25,15 +26,18 @@
   </div>
 </header>
 <div id="foe" hidden><b id="foeName"></b><div id="life" role="meter" aria-label="Sinh lực trùm" aria-valuemin="0"><i></i></div><span id="armor"></span></div>
-<div id="progress" hidden><div></div></div>
+<div id="progress" role="progressbar" aria-label="Hành trình trong chương" hidden><div></div><i></i><i></i><i></i></div>
 <div id="notice" role="status" hidden></div>
 </div>
 <section id="menu" hidden>
+ <button id="binding" aria-label="Mở cuốn sách không tên"><span class="cover"></span></button>
+ <div id="titleBlock">
  <h1>Nguyệt Quang</h1>
  <div class="subtitle">Cuốn sách không tên</div>
  <p id="storyline">Tan học, An nhặt được một cuốn sách. Tên mình đã có sẵn trong đó, viết bằng một nét chữ lạ.</p>
  <button class="gold" id="play">Mở sách</button>
- <div class="links"><button id="replay"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>Xem trailer</button></div>
+ <div class="links"><button id="guide"><svg viewBox="0 0 24 24"><path d="M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14"/></svg>Hướng dẫn</button><button id="replay"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>Xem trailer</button></div>
+ <div class="links"><button id="origin">Lời mở đầu</button><span aria-hidden="true">✦</span><button id="treasury">Dấu tích</button></div></div>
 </section>
 <section id="choose" hidden>
  <p class="chapter" id="chosen"></p>
@@ -46,10 +50,11 @@
  <small>Camera chỉ bật khi bạn chọn. Hình ảnh được xử lý trên thiết bị, không ghi hình hay thu âm.</small>
 </section>
 <section id="route" hidden>
-<div id="paper"><div class="booktop"><i></i><span id="pageNo"></span><i></i></div>
-<h2 id="pageTitle"></h2>
-<div id="chapters"></div>
-<div class="bookline"><button id="prev" aria-label="Về trang 1">‹ Trang 1</button><p id="record"></p><button id="next" aria-label="Mở trang 2">Trang 2 ›</button></div>
+<div class="folios">
+  <div id="paper"><div id="chapters" aria-live="polite"></div></div>
+  <nav class="navbook" aria-label="Lật trang"><button id="prev" aria-label="Trang trước">‹</button>
+   <span id="pageNo"></span><button id="next" aria-label="Trang sau">›</button></nav>
+  <button id="margins">✧　Dấu tích</button>
 </div></section>
 <div id="preview" hidden>
  <div id="mirror"><video id="webcam" muted playsinline></video><canvas id="bones" width="640" height="480" aria-hidden="true"></canvas></div>
@@ -60,17 +65,38 @@
  <button id="skipLesson">Bỏ qua tập chơi</button>
 </section>
 <div id="touchpad" hidden><span id="touchpadLabel">Vuốt lên hoặc xuống</span><i></i></div>
+<div id="skills" hidden>
+ <div id="leap" aria-label="Nhảy"><svg viewBox="0 0 40 40"><path d="M9 20 20 8l11 12M9 31l11-12 11 12"/></svg></div>
+ <div id="glide" aria-label="Trượt"><svg viewBox="0 0 40 40"><path d="M7 28h26M6 22h18l-10-6 6-6 13 10-6 4"/></svg><span></span></div>
+ <div id="cast" aria-label="Đánh và phản đòn"><svg viewBox="0 0 40 40"><path d="M20 4Q22 18 36 20Q22 22 20 36Q18 22 4 20Q18 18 20 4Z"/></svg><span></span></div>
+ <div id="charge"><i></i><i></i><i></i><strong></strong></div>
+</div>
 <div id="helpLine" hidden></div>
 <div id="cue" hidden role="status"></div>
 <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
  <div><p id="eyebrow"></p><h2 id="heading"></h2><p id="details"></p><p id="extra"></p>
- <div id="prefs" hidden><label>Nhịp chơi <select id="tempo"><option value=".78">Thư thả</option><option value="1">Tiêu chuẩn</option><option value="1.13">Thử thách</option></select></label><label><input type="checkbox" id="reduce"> Giảm hiệu ứng và rung</label></div>
+ <div id="prefs" hidden><label>Nhịp chơi <select id="tempo"><option value="0.78">Thư thả</option><option value="1">Tiêu chuẩn</option><option value="1.13">Thử thách</option></select></label><label>Nhạc nền <input id="scoreVolume" type="range" min="0" max="1" step=".05"></label>
+ <label>Hiệu ứng âm thanh <input id="fxVolume" type="range" min="0" max="1" step=".05"></label><label><input type="checkbox" id="reduce"> Giảm hiệu ứng và rung</label></div>
  <button id="primary" class="gold"></button>
  <button id="secondary"></button>
- <button id="home">Về màn hình đầu</button></div>
+ <button hidden id="helpPaused">Xem hướng dẫn</button><button id="home">Về màn hình đầu</button></div>
 </section>
 <p id="loading">Đang mở sách…</p>
 </main>
-<audio id="score" src="book.m4a" preload="auto"></audio>
-<script src="game.js?v=736e802b5ca9"></script>
+<dialog id="journal" aria-labelledby="diaryTitle">
+ <form method="dialog"><button aria-label="Đóng" id="closeDiary">×</button></form>
+ <p class="chapter" id="diaryCap"></p><h2 id="diaryTitle"></h2>
+ <div id="guideBody">
+  <nav id="tabs" aria-label="Cách điều khiển"><button data-tab="hand">Camera</button><button data-tab="key">Bàn phím</button><button data-tab="touch">Cảm ứng</button></nav>
+  <div class="explain">
+   <canvas id="demo" width="720" height="464" aria-label="Minh họa động tác"></canvas>
+   <div id="moves"></div>
+  </div>
+  <p id="advice"></p><p id="meters"></p>
+  <div id="train"><button class="gold" id="trainRoad">Tập chạy</button><button id="trainBoss">Tập đối đầu</button></div>
+ </div>
+ <div id="traces"><div id="pieces"></div><div id="clue"><h3></h3><p></p></div><p id="secret"></p></div>
+</dialog>
+<audio id="score" src="book.m4a" preload="none"></audio>
+<script src="game.js?v=fd7b4737af7a"></script>
 </body></html>
