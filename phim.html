@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Nguyệt quang · Bướm dẫn đường</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040a22;display:grid;place-items:center;color:#effcff;font:15px system-ui,sans-serif;height:100vh;height:100dvh}
+canvas{display:block;width:100%;aspect-ratio:16/9}section{display:flex;align-items:center;gap:14px;padding:12px 14px}
+button{font:inherit;background:#192749;color:inherit;border:1px solid #405579;border-radius:22px;padding:6px 14px;cursor:pointer}input{flex:1;min-width:0;accent-color:#52ede2}output{font-variant-numeric:tabular-nums}
+main{width:min(100vw,1920px,calc((100dvh - 66px)*16/9));min-width:0}
+main:fullscreen,main.expanded{background:#040a22;display:grid;place-content:center;position:fixed;inset:0;width:100vw;height:100dvh}
+main:fullscreen canvas,main.expanded canvas{width:min(100vw,calc((100dvh - 66px)*16/9))}
+button{white-space:nowrap;min-height:40px}button:disabled{opacity:.65}canvas{cursor:pointer}
+@media(max-width:540px){section{padding:8px;gap:6px}button{font-size:14px;padding:5px 10px}output{font-size:12px}}
+@media(max-width:380px){output{display:none}}
+</style>
+<main><canvas width="1920" height="1080" aria-label="Rối Đèn, Nguyệt quang"></canvas>
+<section><button id="play" disabled>Đang tải…</button><input type="range" min="0" max="13.2" step=".001" aria-label="Thời gian" value="0" disabled><output>0.0 / 13.2</output><button id="full">Toàn màn hình</button></section>
+<audio preload="auto" src="nhac.wav"></audio></main>
+<script src="app.js?v=1afe601c7eaf"></script></html>
