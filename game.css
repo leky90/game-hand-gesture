@@ -387,3 +387,87 @@ body[data-control=touch] #stage{touch-action:none}
  #skills{font-size:clamp(9px,2.82vw,16px)}
  #arts b{font-size:.83em}
 }
+/* Illustrated skill strip, reference and practice. */
+#titleBlock #storyline{margin:1.04em auto 1.28em}
+#titleBlock #openSkills{display:flex;justify-content:center;gap:.78em;margin:1.05em auto 0;font-size:1em;width:min(18.5em,90%);border:1px solid #d0b0619c;color:#ffdf96;border-radius:.6em;padding:.42em .5em;background:#0f2234e8}
+#openSkills b{font:1.46em Georgia}
+.sampleIcons{display:flex;margin-left:.4em}
+.sampleIcons canvas{height:1.87em;width:1.87em;border-radius:50%;border:1px solid #ffda79;margin-left:-.5em}
+#titleBlock .links{margin-top:.55em}
+#guideSkills{color:var(--gold);padding:.35em 1.1em;background:#152837;border-color:#b7985b}
+#skillsPaused{color:#ffe1a1}
+#skills canvas{position:relative;display:block;width:100%;border-radius:50%}
+#cast.dim canvas,#arts .dim canvas{opacity:.38;filter:grayscale(.38)}
+#arts>span{padding:3px}
+#arts b{white-space:nowrap;font-size:.665em}
+#arts{gap:1.42em}#skills #charge strong{font-size:.7em}
+#arts .active:after{content:'';position:absolute;inset:-4px;border:1px solid currentColor;border-radius:50%;box-shadow:0 0 .5em currentColor}
+#cast span{z-index:1;text-shadow:0 1px 4px #111}
+#pace{position:absolute;top:8.3%;left:35%;transform:translateX(-50%);display:flex;gap:.45em;align-items:center;pointer-events:none;color:#ffe4a8;font-size:.81em;font-weight:700;text-shadow:0 2px 4px #100716}
+#pace i{width:2.3em;height:.69em;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,#ffe6a5 0 .24em,transparent .24em .45em);clip-path:inset(0 calc(72% - 72% * var(--run)) 0 0)}
+#discovery{pointer-events:none;position:absolute;bottom:3.2%;right:2.8%;display:flex;align-items:center;gap:.8em;color:#ffdb85;background:linear-gradient(100deg,#101225f7,#1d1a32f2);padding:.56em 1em .56em .56em;border:1px solid #e5b35b96;border-radius:.78em;box-shadow:0 .35em 1.35em #0906179e;max-width:47%;text-align:left;line-height:1.29}
+#discovery canvas{width:3.8em;border-radius:.62em;box-shadow:0 0 0 1px #e9c676}
+#discovery small{display:block;font-weight:650;font-size:.66em;letter-spacing:.13em;color:#74f9dd}
+#discovery strong{font:600 1.2em Georgia}
+#discovery p{font-weight:550;color:#fff7e2;font-size:.85em;margin:.14em 0 .09em}
+#discovery:not([hidden])+#helpLine{visibility:hidden}
+#codex{width:min(96vw,980px);max-height:94dvh;overflow:auto;background:radial-gradient(ellipse at 15% 10%,#233646,#0e1726 66%);color:#fff3cf;padding:clamp(17px,2.6vw,36px);border:1px solid #d2af72;border-radius:1.22em;box-shadow:0 23px 100px #050a1dd9;outline:solid 1px #d0b5712b;outline-offset:-7px;font-size:clamp(14px,1.05vw,17px)}
+#codex::backdrop{background:#020517d6;backdrop-filter:blur(6px)}
+#codex .closeSkills{position:absolute;right:1.25em;top:1.22em;width:2em;height:2em;min-height:0;padding:0;font-size:1.26em}
+.folioHeading{position:static;justify-content:space-between;padding-right:4em;pointer-events:auto}
+.folioHeading small,#whatArt{display:block;font-size:.77em;color:var(--gold);letter-spacing:.13em;font-weight:660}
+.folioHeading h2{font-size:2.56em}
+#skillInput{font:inherit;padding:.52em .65em;border-radius:.55em;border:1px solid #866f4e;background:#0f1a27;color:#ffdf91}
+#heroes{display:flex;border-bottom:1px solid #6186964d;gap:1em;margin:1em 0 1.25em}
+#heroes button{border:none;border-radius:0;color:#b5cdd0;background:transparent;padding:.45em 1.55em;font:600 1.15em Georgia}
+#heroes button[aria-pressed=true]{color:#ffe09b;box-shadow:inset 0 -2px #faca7b}
+#kitGrid{display:grid;grid-template-columns:1.21fr 1fr;align-items:start;gap:1.4em}
+#previewArt{border-radius:1em;overflow:hidden;background:#080e1c99;border:1px solid #a2d7ea32}
+#techDemo{width:100%;display:block;aspect-ratio:16/9}
+#artDesc{padding:1em 1.3em 1.2em}
+#artDesc h3{font:500 1.91em/1.25 Georgia;color:#fff2d2;margin-top:.12em}
+#castHow{display:block;color:var(--jade);margin:.3em 0}
+#howArt{font-size:.96em;color:#e0eafa}
+#unlockAt{font-size:.86em;color:#ffd492;margin-top:.5em}
+#abilityRows{display:grid;gap:.74em}
+#abilityRows button{display:grid;grid-template-columns:4.45em minmax(0,1fr) auto;text-align:left;white-space:normal;justify-content:unset;gap:.94em;background:#1a273b91;border:1px solid #afd1ed33;border-radius:.8em;padding:.76em;min-height:5.96em}
+#abilityRows button[aria-pressed=true]{border-color:#ffca71;background:linear-gradient(98deg,#673e24a3,#412f2a91);box-shadow:0 .22em 1em #1113}
+#abilityRows canvas{width:100%;display:block;border-radius:17%;box-shadow:0 0 0 1px #efd17d99}
+#abilityRows strong{display:block;font:600 1.24em/1.32 Georgia;margin-bottom:.18em}
+#abilityRows small{color:#cfdee8;line-height:1.36;display:block;font-weight:490;font-size:.92em}
+#abilityRows em{font-size:.85em;font-weight:640;font-style:normal;color:#ffda86;white-space:nowrap}
+#skillFoot{color:#bfd1db;margin:1em 0;font-size:.92em}
+#practiceLine{display:flex;justify-content:center;gap:1em}
+@media(max-width:710px){
+ #codex{padding:1.16em .97em;font-size:14px}
+ #codex .closeSkills{top:1em;right:.89em}
+ .folioHeading{padding-right:3em}
+ .folioHeading small{letter-spacing:.055em;font-size:.65em}
+ .folioHeading h2{font-size:2em}
+ #skillInput{padding:.48em;font-size:.93em}
+ #kitGrid{display:flex;flex-direction:column;gap:.86em}
+ #abilityRows{width:100%;grid-template-columns:1fr 1fr;gap:.5em;order:-1}
+ #abilityRows button{grid-template-columns:3em 1fr;padding:.48em .41em;gap:.55em;min-height:5.5em;align-items:center}
+ #abilityRows small{font-size:.78em}#abilityRows strong{font-size:.98em}
+ #abilityRows em{display:none}
+ #heroes{justify-content:center;margin:.35em 0 .75em;gap:0}
+ #heroes button{flex:1;padding:.4em}
+ #artDesc{padding:.95em}
+ #artDesc h3{font-size:1.55em}#practiceLine{gap:.4em;font-size:.96em}
+ #practiceLine button{padding:.55em .9em;min-width:0}
+ #previewArt{width:100%}
+ #skillFoot{font-size:.89em}
+}
+@media(max-aspect-ratio:5/4){
+ #pace{left:3.1%;top:26.5%;transform:none;font-size:clamp(10px,2.4vw,13px)}
+ #discovery{position:relative;left:auto;bottom:auto;right:auto;max-width:94%;width:fit-content;margin:.35em auto 0;font-size:.86em}
+ #discovery:not([hidden])+#helpLine{display:none}
+ #discovery canvas{width:3.23em}
+ #arts{gap:1em}
+ #titleBlock #openSkills{margin-top:.88em}
+}
+@media(max-height:530px) and (min-aspect-ratio:5/4){
+ #titleBlock #storyline{margin:.57em auto 1em}#titleBlock .links{margin-top:.18em}
+ #titleBlock #openSkills{margin-top:.7em;padding:.15em 0}
+ #codex{max-height:98dvh;padding:1em}
+}
