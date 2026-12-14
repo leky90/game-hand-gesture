@@ -352,3 +352,38 @@ body[data-control=touch] #stage{touch-action:none}
  #foe{right:96px;width:calc(66% - 96px)}
  #touchpad span{max-width:16em}
 }
+/* The second rail is readable independently from the three movement icons. */
+#skills{bottom:5.4%;gap:.57em;align-items:center}
+#arts{display:flex;gap:1em;align-items:center;margin-left:.72em}
+#arts>span{position:relative;display:grid;place-items:center;width:3.05em;height:3.05em;border-radius:50%;color:#9decff;background:conic-gradient(currentColor var(--arc),#453949 0);box-shadow:0 .12em .5em #03011e}
+#arts>span:nth-child(2){color:#78ffe4}#arts>span:last-child{color:#ffcf72}
+#arts>span:before{position:absolute;content:'';inset:2px;border-radius:50%;background:#101227}
+#arts>span.active{box-shadow:0 0 1.1em currentColor}
+#arts>span.active:before{background:#1d5057}
+#arts b{position:absolute;top:106%;font:650 .69em/1.1 system-ui;white-space:nowrap;text-shadow:0 1px 3px black}
+#arts svg{width:72%;margin:0;stroke-width:2.4}
+#arts .ready svg{filter:drop-shadow(0 0 .22em currentColor)}
+#chain{font:bold italic 1.52em Georgia;color:#f7e9be;margin-left:.54em;text-shadow:0 .11em #592719,0 0 .56em #22141a}
+#chain.hot{color:#ffdb65}
+#manualArts{text-align:left;margin:1.25em 0 1em;font-size:.94em;color:#e1edf0}
+#manualArts p{margin:.45em 0}#manualArts b,#manualArts summary{color:var(--gold)}#manualArts summary{cursor:pointer;font-weight:700}
+#manualArts #comboInfo{color:#95f7ef;margin-top:1em}
+#helpLine{left:auto;right:3%;width:51%;font-size:.89em}
+#charge strong{white-space:nowrap}
+@media(max-aspect-ratio:5/4){
+ #skills{margin:1em auto 1.8em;bottom:auto;gap:.48em;font-size:clamp(10px,2.9vw,16px)}
+ #arts{gap:.76em;margin-left:.32em}
+ #arts b{font-size:.81em}
+ #helpLine{width:100%;right:auto;font-size:.94em}
+ #skills #charge{gap:.4em}
+ #chain{margin-left:.22em;font-size:1.31em}
+ #skills #charge strong{font-size:.82em}
+}
+@media(max-width:355px) and (max-aspect-ratio:5/4){#skills{font-size:2.78vw}}
+
+@media(max-aspect-ratio:5/4){
+ #skills #charge strong{display:none}
+ #arts{gap:1.1em}
+ #skills{font-size:clamp(9px,2.82vw,16px)}
+ #arts b{font-size:.83em}
+}

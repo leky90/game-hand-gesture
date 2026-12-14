@@ -6,14 +6,14 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=0c7553539ff3">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=e64bdbc7fd2c">
 </head>
 <body data-state="loading">
 <main id="theatre">
 <div id="world">
 <canvas id="stage" width="1600" height="900" aria-label="An và ba thế giới trong cuốn sách bí ẩn"></canvas>
 <div id="shade"></div>
-<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=ff46493f018d"></video>
+<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=ab52c679d9b3"></video>
 <header id="toolbar">
   <button id="back" hidden aria-label="Về màn hình đầu" title="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></button>
   <div id="stats" hidden><span id="sparks"></span><span id="hearts" aria-label="Lượt bảo vệ"></span><span id="buff"></span></div>
@@ -70,6 +70,12 @@
  <div id="glide" aria-label="Trượt"><svg viewBox="0 0 40 40"><path d="M7 28h26M6 22h18l-10-6 6-6 13 10-6 4"/></svg><span></span></div>
  <div id="cast" aria-label="Đánh và phản đòn"><svg viewBox="0 0 40 40"><path d="M20 4Q22 18 36 20Q22 22 20 36Q18 22 4 20Q18 18 20 4Z"/></svg><span></span></div>
  <div id="charge"><i></i><i></i><i></i><strong></strong></div>
+ <aside id="arts" aria-label="Bí thuật">
+  <span aria-label="Tinh Vũ"><svg viewBox="0 0 40 40"><path d="M22 4l3 9 10 4-10 4-3 10-4-10-9-4 9-4Z M5 32l7-6M11 37l6-6"/></svg><b></b></span>
+  <span aria-label="Nguyệt Thuẫn"><svg viewBox="0 0 40 40"><path d="M20 4L6 10Q5 28 20 36Q34 28 34 10Z M21 10Q12 18 26 24Q18 27 14 21Q11 14 21 10Z"/></svg><b></b></span>
+  <span aria-label="Đại Ấn"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/><path d="M20 3V8M20 32V37M3 20H8M32 20H37M8 8L12 12M28 28L32 32M32 8L28 12M12 28L8 32"/></svg><b></b></span>
+ </aside>
+ <em id="chain"></em>
 </div>
 <div id="helpLine" hidden></div>
 <div id="cue" hidden role="status"></div>
@@ -93,10 +99,17 @@
    <div id="moves"></div>
   </div>
   <p id="advice"></p><p id="meters"></p>
-  <div id="train"><button class="gold" id="trainRoad">Tập chạy</button><button id="trainBoss">Tập đối đầu</button></div>
+  <details id="manualArts"><summary>Bí thuật &amp; liên chiêu</summary>
+ <p id="comboInfo"></p>
+ <p><b>Tinh Vũ</b> · Đánh giữa cú nhảy để gọi năm sao trong 4,2 giây. Mở sau ba vật cản đầu tiên. Hồi 11 giây.</p>
+ <p><b>Nguyệt Thuẫn</b> · Đánh khi trượt để phóng một vầng trăng và đỡ một cú đánh trong 5 giây. Không cứu khỏi hố. Mở sau Mắt Tre. Hồi 15 giây.</p>
+ <p><b>Đại Ấn</b> · Sau Bóng Ngựa Tro, tích đủ 100% rồi giữ đòn đánh 0,58 giây khi chân chạm đất trong trận trùm. Mỗi hóa thân có một tuyệt chiêu sáu nhịp. Hồi 19 giây.</p>
+ <p>Phản trong 0,18 giây cuối sẽ rút 2,5 giây hồi bí thuật. Mỗi chuỗi 8 lần né hoặc phản liên tiếp rút thêm 1,5 giây. Giáp lam chỉ vỡ khi trả đòn vàng.</p>
+ </details>
+ <div id="train"><button class="gold" id="trainRoad">Tập chạy</button><button id="trainBoss">Tập đối đầu</button></div>
  </div>
  <div id="traces"><div id="pieces"></div><div id="clue"><h3></h3><p></p></div><p id="secret"></p></div>
 </dialog>
 <audio id="score" src="book.m4a" preload="none"></audio>
-<script src="game.js?v=fd7b4737af7a"></script>
+<script src="game.js?v=9a7f4996420d"></script>
 </body></html>
