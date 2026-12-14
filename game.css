@@ -606,3 +606,152 @@ body[data-state=modal] #stage{object-fit:cover}
 }
 .minimalCam #preview>:not(#mirror){display:none}
 .minimalCam #preview #mirror{height:1px;width:1px}
+/* The boss keeps its original three lines even during a named attack. */
+#foe{pointer-events:none;container-type:inline-size}
+body:not([data-state=play]) #theatre :is(#battleSign,#battleState,#battleCombo),
+body:has(dialog[open]) #theatre :is(#battleSign,#battleState,#battleCombo){display:none}
+#foe[data-guard]{white-space:nowrap;font-variant-numeric:tabular-nums}
+#foe[data-guard] #armor,#battleState{font-size:max(.89em,10px)}
+#battleSign,#battleState{
+ font-weight:710;
+ text-shadow:0 1px 2px #05091c,0 0 .44em #060719;
+ margin-left:.76em;
+}
+#battleSign{color:#ffdc98;font-size:.94em}
+#battleSign::before{content:'✦';margin-right:.32em}
+#battleState{color:#96e8ff}
+#foe[data-guard=veil] #battleState{color:#e5c4ff}
+#foe[data-guard=open] #battleState{color:#ffdb77}
+#foe[data-guard=open] #battleState::before{
+ content:'';display:inline-block;width:.54em;height:.54em;
+ margin:0 .5em .1em 0;transform:rotate(45deg);
+ background:#fff3a7;box-shadow:0 0 .5em #ffad36;
+}
+body[data-state=play] #foe[data-guard=open]::after{
+ content:'';position:absolute;top:calc(100% + .21em);left:0;width:100%;
+ height:max(.16em,2px);transform:scaleX(var(--opening));
+ background:linear-gradient(90deg,#ffac43,#fff7b7 50%,#ffac43);
+ box-shadow:0 0 .38em #ffac4287;
+}
+/* On a phone the signature borrows the title line until the attack ends. */
+#battleBrief{display:none}
+@container (max-width:19em){
+ #foeName:has(+ #battleSign:not([hidden])){display:none}
+ #battleSign{margin-left:0}
+}
+@container (max-width:17.5em){
+ #battleFull{display:none}
+ #battleBrief{display:inline}
+ #battleState{margin-left:.55em}
+}
+@container (max-width:13em){
+ #foe[data-guard] #armor,#foe #battleState{font-size:clamp(9px,8cqi,10px)}
+ #foe[data-guard=open] #battleState::before{display:none}
+ #foeName{font-size:clamp(9px,9cqi,1em)}
+}
+/* Use the empty space above the three charge diamonds. */
+#skills #battleCombo{
+ inset:calc(100% + .25em) auto auto 0;
+ width:42%;text-align:center;
+ display:block;white-space:nowrap;pointer-events:none;
+ font-size:max(.92em,11px);line-height:1.22;color:#fff1b3;
+ text-shadow:0 1px 2px #070914,0 0 .4em #05071c;
+}
+.inRun #skills #battleCombo{
+ inset:auto calc(var(--rail) + 1.45em) calc(50% + .7em) auto;
+ width:auto;
+ font-size:max(.93em,10px);
+}
+.docked #theatre[data-tight=true] #battleCombo{bottom:calc(100% + .2em);right:0}
+#titleBlock .links:last-child{gap:.5em;flex-wrap:wrap}
+#titleBlock .links:last-child button{padding-inline:.24em}
+#titleBlock #trials{color:#a5f2e9}
+.sealPortrait{cursor:pointer;position:relative}
+.sealPortrait:hover canvas,.sealPortrait:focus-visible canvas{box-shadow:0 0 0 2px #ffe798,0 0 0 4px #9c5032,0 0 12px #aa592c}
+.sealPortrait:focus-visible{outline:2px solid #6b3718;outline-offset:3px}
+.markDots{display:block;letter-spacing:.07em;font-size:.7em;color:#925320;line-height:1.1;margin:.26em 0 0}
+.storyText:has(.markDots){gap:.51em}
+#records{padding:clamp(18px,3vw,36px);width:min(95vw,920px);max-height:94dvh;overflow:auto;color:#fff0ce;background:radial-gradient(ellipse at top left,#223e40,#101d2d 52%,#0b1323);border:1px solid #d49c58;border-radius:1em;box-shadow:0 20px 100px #030617cc;outline:1px solid #fcd8893b;outline-offset:-7px;font-size:clamp(14px,1.04vw,16px)}
+#records::backdrop{background:#040918e0;backdrop-filter:blur(5px)}
+#records .closeRecords{position:absolute;right:1.35em;top:1.38em;width:2.2em;height:2.2em;min-height:0;font-size:1.25em;padding:0}
+#records .sealHead,.keepsakes,#rewards,#volumes,#trialControls,#trialIntro{display:flex;align-items:center;gap:.8em}
+#records h2{font-size:2.62em}
+#records .sealHead{justify-content:space-between;padding-right:4.3em}
+#records small{display:block;color:#f8c37c;font-weight:620;font-size:.79em;letter-spacing:.05em}
+#records .sealHead small{letter-spacing:.18em}
+#totalMarks{font-size:1.22em;font-family:Georgia,serif;color:var(--gold)}
+#volumes{margin:1.3em 0;border-bottom:1px solid #8ac5cd42}
+#volumes button{padding:.5em 1.27em;font:600 1.18em Georgia;border:0;border-radius:0;background:transparent;color:#c3d8dc}
+#volumes button[aria-pressed=true]{box-shadow:inset 0 -2px #ffce73;color:var(--gold)}
+.trialGrid{display:grid;grid-template-columns:minmax(13.6em,.85fr) 1.75fr;gap:1.35em;align-items:start}
+#foesList{display:grid;gap:.7em}
+#foesList button{display:grid;grid-template-columns:4em 1fr;padding:.68em;gap:.72em;background:#1a263aa6;white-space:normal;text-align:left;line-height:1.38;border-radius:.89em;border-color:#82d8d82f}
+#foesList button[aria-pressed=true]{background:linear-gradient(110deg,#553223,#312934);border-color:#e6b461;color:#ffdf9d}
+#foesList strong{font-size:1.05em;font-family:Georgia,serif;text-wrap:balance}
+#foesList small{margin-top:.22em;color:var(--gold);font-size:1.1em}
+#foesList canvas,#trialPortrait{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#45435e,#0c1223);box-shadow:0 0 0 1px #c5ab74ac}
+#trialPortrait{width:5.9em;flex-shrink:0}
+#trialIntro{min-height:6.6em;gap:1em}
+#trialIntro h3{font:500 1.7em/1.2 Georgia,serif;color:#ffefc8;margin:.12em 0 .2em}
+#trialBlurb,#trialNote{line-height:1.43;color:#d0dcf0;font-size:.91em}
+#goals{margin:1.08em 0;background:#070f2166;padding:.44em 1em;border-radius:.7em}
+#goals>div{display:flex;align-items:center;gap:.88em;padding:.64em 0}
+#goals>div+div{border-top:1px solid #b8a16533}
+#goals b{font-size:1.45em;color:#dab16f}
+#goals .stamped b{color:#ffda84;text-shadow:0 0 .73em #ffe38c}
+#goals .stamped strong{color:#84f6d9}
+#goals small{font-size:.9em;color:#c0cde1;font-weight:400;letter-spacing:0}
+#trialControls button{font-size:1em;padding:.6em 1.36em;min-width:0;flex:1;white-space:normal}
+#trialNote{font-size:.84em;margin-top:.75em}
+.keepsakes{margin-top:1.45em;padding-top:1.12em;border-top:1px solid #8ac5cd42;justify-content:space-between}
+.keepsakes>div:first-child{flex-shrink:0}
+#rewards{gap:.38em;flex-wrap:wrap}
+#rewards button{font-size:.83em;min-height:36px;padding:.5em .81em;color:var(--tint)}
+#rewards button[aria-pressed=true]{border-color:var(--tint);background:#1c4147}
+#pauseGoal{color:#ffeeaa;font-size:.92em;border-block:1px solid #ffc37330;padding:.45em 0}
+#runGoal{position:absolute;right:max(18%,11.45em);top:2%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.49em;max-width:28%;padding:.44em .74em;border:1px solid #eac0795c;border-radius:.59em;background:#0e1227be;font-size:.96em;line-height:1.22;color:#ffeab6;text-align:left;pointer-events:none}
+#runGoal i{font:1.22em Georgia;color:#fcca77}
+#runGoal b{color:#9df2ec;font-size:.93em}
+#runGoal.met{color:#96e9e0;border-color:#8af0e788}
+#theatre[data-tight=true] #runGoal{right:max(16%,86px);max-width:31%}
+@media(max-aspect-ratio:5/4){
+ #runGoal{top:5px;right:94px;max-width:42%;font-size:clamp(9px,2.43vw,14px)}
+ #runGoal i{display:none}#runGoal{grid-template-columns:1fr auto}
+ #titleBlock .links:last-child{gap:.29em}
+}
+@media(max-width:730px){
+ #records{font-size:14px;padding:1.32em 1.08em}
+ #records h2{font-size:1.93em}
+ #records .closeRecords{right:.94em;top:1.1em}
+ #volumes{margin:.8em 0;gap:0}#volumes button{flex:1;font-size:1.06em;padding:.36em .3em}
+ .trialGrid{grid-template-columns:1fr;gap:.87em}
+ #foesList{display:grid;grid-template-columns:repeat(3,1fr);gap:.38em}
+ #foesList button{display:flex;flex-direction:column;gap:.3em;padding:.53em .18em;text-align:center;justify-content:start}
+ #foesList canvas{width:3.2em}#foesList strong{font-size:.93em}
+ #foesList small{font-size:.89em}
+ #trialPortrait{display:none}#trialIntro{min-height:0}
+ #trialIntro h3{font-size:1.42em}#goals{margin:.81em 0}
+ #goals>div{padding:.48em 0}#goals small{font-size:.88em}
+ #trialControls button{padding:.6em .52em}#records #totalMarks{font-size:1.03em}
+ .keepsakes{align-items:start;flex-direction:column;margin-top:.83em;padding-top:.79em}
+ #runGoal{max-width:34%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .storyText:has(.markDots){gap:.32em}
+ #records{padding:1.12em 1.4em}
+ #records .closeRecords{right:1em;top:1em}
+ #records h2{font-size:1.8em}
+ #volumes{margin:.46em 0 .7em}
+ #trialPortrait{width:4.4em}
+ #trialIntro{min-height:0}
+ #goals{margin:.65em 0}
+}
+
+@media(max-width:520px){
+ #records{padding:1.1em 1em}
+ #volumes{margin:.38em 0 .54em}#volumes button{min-height:37px}
+ #goals>div{padding:.41em 0}
+ #foesList button{font-size:.95em}
+ .keepsakes{padding-top:.58em;margin-top:.69em;gap:.6em}
+ #rewards button{font-size:.81em;min-height:34px}
+}
