@@ -6,7 +6,7 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=05becdacbd41">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=fc2dc0f28bf3">
 </head>
 <body data-state="loading">
 <div id="safeFrame" aria-hidden="true"></div>
@@ -14,12 +14,12 @@
 <div id="world">
 <canvas id="stage" width="1600" height="900" aria-label="An và ba thế giới trong cuốn sách bí ẩn"></canvas>
 <div id="shade"></div>
-<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=459e6c202382"></video>
+<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=5cd449692095"></video>
 <header id="toolbar">
   <button id="back" hidden aria-label="Về màn hình đầu" title="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></button>
-  <div id="stats" hidden><span id="sparks"></span><span id="hearts" aria-label="Lượt bảo vệ"></span><span id="buff"></span></div>
+  <div id="stats" hidden><span id="sparks" data-paint="seal"><span id="sparkCount"></span><span class="scoreUnit">điểm</span></span><span id="hearts" role="img" aria-label="Lượt bảo vệ"></span><span id="buff"></span></div>
   <div class="tools">
-    <button id="options" hidden title="Nhịp chơi và hiệu ứng" aria-label="Nhịp chơi và hiệu ứng"><svg viewBox="0 0 24 24"><path d="M3 6h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="6" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+    <button id="options" hidden title="Nhịp chơi và hiệu ứng" aria-label="Nhịp chơi và hiệu ứng" data-paint="settings"></button>
     <button id="audio" aria-label="Tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 9q3 3 0 6m3-10q7 7 0 14"/><path id="silent" d="M16 9l6 6m0-6-6 6"/></svg><span id="listen" hidden>Bật âm thanh</span></button>
     <button id="pause" title="Tạm dừng" aria-label="Tạm dừng" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
     <button id="full" title="Toàn màn hình" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
@@ -29,7 +29,7 @@
 <div id="foe" hidden><b id="foeName"></b><div id="life" role="meter" aria-label="Sinh lực trùm" aria-valuemin="0"><i></i></div><span id="armor"></span></div>
 <div id="progress" role="progressbar" aria-label="Hành trình trong chương" hidden><div></div><i></i><i></i><i></i></div>
 <div id="pace" hidden><i></i><span></span></div>
-<aside id="runGoal" hidden aria-live="off"><i>✧</i><span></span><b></b></aside>
+<aside id="runGoal" hidden aria-live="off"><i></i><span></span><b></b></aside>
 <div id="notice" role="status" hidden></div>
 </div>
 <section id="menu" hidden>
@@ -38,26 +38,31 @@
  <h1>Nguyệt Quang</h1>
  <div class="subtitle">Cuốn sách không tên</div>
  <p id="storyline">Tan học, An nhặt được một cuốn sách. Tên mình đã có sẵn trong đó, viết bằng một nét chữ lạ.</p>
- <button class="gold" id="play">Mở sách</button>
- <button id="openSkills" class="artLink"><span class="sampleIcons"><canvas width="112" height="112"></canvas><canvas width="112" height="112"></canvas><canvas width="112" height="112"></canvas></span>Kỹ năng <b>›</b></button>
- <div class="links"><button id="guide"><svg viewBox="0 0 24 24"><path d="M12 7Q8 4 2 5v14q6-1 10 2 4-3 10-2V5q-6-1-10 2v14"/></svg>Hướng dẫn</button><button id="replay"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>Xem trailer</button></div>
- <div class="links"><button id="origin">Lời mở đầu</button><span aria-hidden="true">✦</span><button id="treasury">Dấu tích</button><span aria-hidden="true">✦</span><button id="trials">Thử thách</button></div></div>
+ <button class="gold" id="play" data-paint="book"><span id="playCaption">Mở sách</span></button>
+ <nav class="journalNav" aria-label="Menu chính">
+  <button id="guide" data-paint="guide">Hướng dẫn</button>
+  <button id="openSkills" data-paint="codex">Kỹ năng</button>
+  <button id="trials" data-paint="trials">Thử thách</button>
+  <button id="origin" data-paint="origin">Lời mở đầu</button>
+  <button id="replay" data-paint="replay">Xem trailer</button>
+  <button id="treasury" data-paint="relic"><span id="treasuryCaption">Dấu tích</span></button>
+ </nav></div>
 </section>
 <section id="choose" hidden>
  <p class="chapter" id="chosen"></p>
  <h2>Chọn điều khiển</h2><p id="prologue"></p>
  <div class="ways">
-  <button data-way="hand"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg>Camera</button>
-  <button data-way="key"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15h8"/></svg>Bàn phím</button>
-  <button data-way="touch"><svg viewBox="0 0 24 24"><path d="M8 14V5a1.6 1.6 0 0 1 3.2 0v6l6 1q3 .5 3 3l-1 6H9l-5-5q-1.8-2.8 1.2-3L8 15M4 7a6 6 0 0 1 12 0"/></svg>Cảm ứng</button>
+  <button data-way="hand" data-paint="camera">Camera</button>
+  <button data-way="key" data-paint="key">Bàn phím</button>
+  <button data-way="touch" data-paint="touch">Cảm ứng</button>
  </div>
  <small>Chơi camera bằng một tay. Xoay ngang và đặt máy cố định trước mặt. Nhận diện ngay trên máy, không ghi hình hay thu âm.</small>
 </section>
 <section id="route" hidden>
 <div class="folios">
   <div id="paper"><div id="chapters" aria-live="polite"></div></div>
-  <nav class="navbook" aria-label="Lật trang"><button id="prev" aria-label="Trang trước">‹</button>
-   <span id="pageNo"></span><button id="next" aria-label="Trang sau">›</button></nav>
+  <nav class="navbook" aria-label="Lật trang"><button id="prev" aria-label="Trang trước"><svg class="turnPaper" aria-hidden="true" viewBox="0 0 32 32"><path d="M7 16h18M16 6l10 10-10 10M10 9l7 7-7 7"/></svg></button>
+   <span id="pageNo"></span><button id="next" aria-label="Trang sau"><svg class="turnPaper" aria-hidden="true" viewBox="0 0 32 32"><path d="M7 16h18M16 6l10 10-10 10M10 9l7 7-7 7"/></svg></button></nav>
   <button id="margins">Dấu tích</button>
 </div></section>
 <aside id="preview" hidden aria-label="Theo dõi cử chỉ">
@@ -68,9 +73,9 @@
  <div id="mirror"><video id="webcam" muted playsinline></video><canvas id="bones" width="640" height="480" aria-label="Vị trí bàn tay và mốc nghỉ"></canvas></div>
  <div id="tracking" role="status">Đang chờ camera</div>
  <div id="readout" aria-hidden="true">
-   <div data-gesture="jump"><b>↑</b><span>Nhấc</span></div>
-   <div data-gesture="slide"><b>↓</b><span>Hạ</span></div>
-   <div data-gesture="parry"><b>✦</b><span>Nắm</span></div>
+   <div data-gesture="jump"><b></b><span>Nhấc</span></div>
+   <div data-gesture="slide"><b></b><span>Hạ</span></div>
+   <div data-gesture="parry"><b></b><span>Nắm</span></div>
  </div>
  <div id="recentMove" aria-live="off"></div>
  <div class="camActions"><button id="center">Căn lại tay</button><button id="outlineOnly" aria-pressed="false">Chỉ hiện khớp</button></div>
@@ -80,7 +85,10 @@
  <div><span id="number"></span><h3 id="goal"></h3><p id="tip"></p></div>
  <button id="skipLesson">Bỏ qua tập chơi</button>
 </section>
-<div id="touchpad" hidden><span id="touchpadLabel">Vuốt lên hoặc xuống</span><i></i></div>
+<div id="touchpad" hidden>
+ <svg viewBox="0 0 64 32" class="swipeTrail" aria-hidden="true"><path d="M2 26Q18 22 32 4Q46 22 62 26L42 21L32 13L22 21Z" fill="#f9ce7b"/><path d="M19 30L32 21L45 30L32 27Z" fill="#6cd9dc"/></svg>
+ <span id="touchpadLabel">Vuốt lên hoặc xuống</span><i></i>
+ <svg viewBox="0 0 64 32" class="swipeTrail down" aria-hidden="true"><path d="M2 26Q18 22 32 4Q46 22 62 26L42 21L32 13L22 21Z" fill="#f9ce7b"/><path d="M19 30L32 21L45 30L32 27Z" fill="#6cd9dc"/></svg></div>
 <div id="skills" hidden>
  <div id="leap" role="button" tabindex="-1" aria-label="Nhảy"><svg viewBox="0 0 40 40"><path d="M9 20 20 8l11 12M9 31l11-12 11 12"/></svg></div>
  <div id="glide" role="button" tabindex="-1" aria-label="Trượt"><svg viewBox="0 0 40 40"><path d="M7 28h26M6 22h18l-10-6 6-6 13 10-6 4"/></svg><span></span></div>
@@ -97,18 +105,18 @@
 <div id="helpLine" hidden></div>
 <div id="cue" hidden role="status"></div>
 <section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
- <div><p id="eyebrow"></p><h2 id="heading"></h2><p id="details"></p><p id="extra"></p>
+ <div><div id="modalArt" aria-hidden="true"></div><p id="eyebrow"></p><h2 id="heading"></h2><p id="details"></p><p id="extra"></p>
  <div id="pauseGoal" hidden></div>
- <div id="prefs" hidden><label>Nhịp chơi <select id="tempo"><option value="0.78">Thư thả</option><option value="1">Tiêu chuẩn</option><option value="1.13">Thử thách</option></select></label><label>Nhạc nền <input id="scoreVolume" type="range" min="0" max="1" step=".05"></label>
- <label>Hiệu ứng âm thanh <input id="fxVolume" type="range" min="0" max="1" step=".05"></label><label id="softPref"><input type="checkbox" id="softGestures"> Cử chỉ nhẹ · Di tay ít hơn</label><label><input type="checkbox" id="reduce"> Giảm hiệu ứng và rung</label></div>
+ <div id="prefs" hidden><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a10 10 0 1 1 18 0H3ZM12 15l5-6M4 14h2m1-5 1.5 1.5M12 7v2m6 5h2"/><circle cx="12" cy="15" r="1.55"/></svg>Nhịp chơi <select id="tempo"><option value="0.78">Thư thả</option><option value="1">Tiêu chuẩn</option><option value="1.13">Thử thách</option></select></label><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16V6l12-3v11M8 10l12-3"/><ellipse cx="5" cy="17.5" rx="3.2" ry="2.8"/><ellipse cx="17" cy="15" rx="3.1" ry="2.8"/></svg>Nhạc nền <input id="scoreVolume" type="range" min="0" max="1" step=".05"></label>
+ <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 10v4"/></svg>Hiệu ứng âm thanh <input id="fxVolume" type="range" min="0" max="1" step=".05"></label><label id="softPref"><input type="checkbox" id="softGestures"> Cử chỉ nhẹ · Di tay ít hơn</label><label><input type="checkbox" id="reduce"> Giảm hiệu ứng và rung</label></div>
  <button id="primary" class="gold"></button>
  <button id="secondary"></button>
- <button hidden id="skillsPaused">Kỹ năng &amp; cách dùng</button><button hidden id="helpPaused">Xem hướng dẫn</button><button id="home">Về màn hình đầu</button></div>
+ <button hidden id="skillsPaused" data-paint="codex">Kỹ năng &amp; cách dùng</button><button hidden id="helpPaused" data-paint="guide">Xem hướng dẫn</button><button id="home" data-paint="book">Về màn hình đầu</button></div>
 </section>
 <p id="loading">Đang mở sách…</p>
 </main>
 <dialog id="records" aria-labelledby="recordTitle">
- <form method="dialog"><button class="closeRecords" aria-label="Đóng thử thách">×</button></form>
+ <form method="dialog"><button class="closeRecords" aria-label="Đóng thử thách"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22"/></svg></button></form>
  <div class="sealHead"><div><small>SỔ CỦA AN</small><h2 id="recordTitle">Thử thách</h2></div><strong id="totalMarks"></strong></div>
  <nav id="volumes" aria-label="Chọn truyện"></nav>
  <div class="trialGrid">
@@ -137,7 +145,7 @@
  </div>
  <div id="guideBody">
   <nav id="tabs" aria-label="Cách điều khiển"><button data-tab="hand">Camera</button><button data-tab="key">Bàn phím</button><button data-tab="touch">Cảm ứng</button></nav>
-  <button id="guideSkills">✦　Kỹ năng &amp; cách dùng　›</button>
+  <button id="guideSkills" data-paint="codex">Kỹ năng &amp; cách dùng<svg class="turnPaper" aria-hidden="true" viewBox="0 0 32 32"><path d="M7 16h18M16 6l10 10-10 10M10 9l7 7-7 7"/></svg></button>
   <div class="explain">
    <canvas id="demo" width="720" height="464" aria-label="Minh họa động tác"></canvas>
    <div id="moves"></div>
@@ -161,7 +169,7 @@
  </div>
 </dialog>
 <dialog id="codex" aria-labelledby="codexTitle">
- <form method="dialog"><button aria-label="Đóng kỹ năng" class="closeSkills">×</button></form>
+ <form method="dialog"><button aria-label="Đóng kỹ năng" class="closeSkills"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22"/></svg></button></form>
  <header class="folioHeading"><div><small>BÍ THUẬT NGUYỆT QUANG</small><h2 id="codexTitle">Kỹ năng</h2></div>
  <select aria-label="Cách điều khiển kỹ năng" id="skillInput"><option value="hand">Camera</option><option value="key">Bàn phím</option><option value="touch">Cảm ứng</option></select></header>
  <nav id="heroes" aria-label="Chọn nhân vật"><button data-hero="0">Gióng</button><button data-hero="1">Bingu</button><button data-hero="2">Neri</button></nav>
@@ -176,5 +184,5 @@
  <div id="practiceLine"><button class="gold" id="tryHero">Tập với Gióng</button><button id="returnSkills">Quay lại</button></div>
 </dialog>
 <audio id="score" src="book.m4a" preload="none"></audio>
-<script src="game.js?v=ecca7d234eb3"></script>
+<script src="game.js?v=db7d9b94f144"></script>
 </body></html>
