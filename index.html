@@ -6,7 +6,7 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=58b6226d7599">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=7685465e966a">
 </head>
 <body data-state="loading">
 <div id="safeFrame" aria-hidden="true"></div>
@@ -14,7 +14,7 @@
 <div id="world">
 <canvas id="stage" width="1600" height="900" aria-label="An và ba thế giới trong cuốn sách bí ẩn"></canvas>
 <div id="shade"></div>
-<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=ff48dd98f43c"></video>
+<video id="trailer" preload="none" playsinline hidden controls aria-label="Trailer từ lượt chơi thật của ba chương" data-src="trailer-gameplay.mp4?v=f9cbf4bbe0f2"></video>
 <header id="toolbar">
   <button id="back" hidden aria-label="Về màn hình đầu" title="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4Z"/></svg></button>
   <div id="stats" hidden><span id="sparks" data-paint="seal"><span id="sparkCount"></span><span class="scoreUnit">điểm</span></span><span id="hearts" role="img" aria-label="Lượt bảo vệ"></span><span id="buff"></span></div>
@@ -122,7 +122,7 @@
  <div class="trialGrid">
    <nav id="foesList" aria-label="Chọn trùm"></nav>
    <section id="challenge">
-    <div id="trialIntro"><canvas id="trialPortrait" width="200" height="200"></canvas>
+    <div id="trialIntro"><button id="openMotion" type="button" aria-label="Xem chuyển động" title="Xem chuyển động"><canvas id="trialPortrait" width="200" height="200"></canvas><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3L21 12 7 21Z"/></svg></button>
     <div><small id="trialRecord"></small><h3 id="trialName"></h3><p id="trialBlurb"></p></div></div>
     <div id="goals"></div>
     <div id="trialControls"><button id="challengePath" class="gold">Chạy từ đầu</button><button id="challengeBoss">Đấu riêng</button></div>
@@ -130,6 +130,28 @@
    </section>
  </div>
  <div class="keepsakes"><div><b>Vệt sáng</b><small id="unlockPrize"></small></div><div id="rewards"></div></div>
+</dialog>
+<dialog id="motionRoom" aria-labelledby="motionTitle">
+ <div class="motionTop">
+  <h2 id="motionTitle">Chuyển động</h2>
+  <nav id="motionChapters" aria-label="Thế giới"></nav>
+  <form method="dialog"><button id="motionClose" aria-label="Đóng"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22"/></svg></button></form>
+ </div>
+ <div class="motionSplit">
+  <nav id="motionRoster" aria-label="Chọn trùm hoặc quái"></nav>
+  <div class="motionRight">
+   <div id="motionStage">
+    <canvas id="motionCanvas" width="960" height="640"></canvas>
+    <div class="motionCaption"><small id="motionClass"></small><h3 id="motionName"></h3></div>
+   </div>
+   <div id="motionControls">
+    <button id="motionToggle" aria-label="Tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauseMove" stroke-width="4" d="M8 5V19M16 5V19"/><path class="playMove" fill="currentColor" d="M6 4L20 12 6 20Z"/></svg></button>
+    <input id="motionTime" type="range" min="0" max="4799" step="1" value="0" aria-label="Xem từng thời điểm">
+    <button type="button" id="motionSlow" aria-pressed="false">Chậm ½</button>
+   </div>
+   <nav id="motionSteps" aria-label="Dừng ở từng tư thế"></nav>
+  </div>
+ </div>
 </dialog>
 <dialog id="journal" aria-labelledby="diaryTitle">
  <form method="dialog"><button aria-label="Đóng" id="closeDiary"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22"/></svg></button></form>
@@ -184,5 +206,5 @@
  <div id="practiceLine"><button class="gold" id="tryHero">Tập với Gióng</button><button id="returnSkills">Quay lại</button></div>
 </dialog>
 <audio id="score" src="book.m4a" preload="none"></audio>
-<script src="game.js?v=2fa2e2436dd0"></script>
+<script src="game.js?v=75dc8fa7bdef"></script>
 </body></html>

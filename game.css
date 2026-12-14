@@ -1639,3 +1639,79 @@ body.quiet .journalNav .ornament{transition:none}
  #journal #guideBody #guideSkills{grid-column:2;grid-row:4}
  #guideBody #meters{grid-column:1/-1;grid-row:5;text-align:center}
 }
+#records #openMotion{padding:0;position:relative;display:block;flex:none;min-height:0;background:none;border:0;border-radius:50%;font-size:1em}
+#openMotion svg{position:absolute;right:0;bottom:0;width:34%;height:34%;padding:.28em;border-radius:50%;color:#ffe09c;background:#0d2937;border:1px solid #c79e5e;fill:currentColor;stroke:none}
+#motionRoom{
+ --glow:102,195,176;--gutter:clamp(14px,2.25vw,32px);width:min(97vw,1010px);max-width:none;
+ background:radial-gradient(ellipse at 18% 0%,rgba(var(--glow),.13),transparent 66%),linear-gradient(135deg,#102434,#0b1324 78%);
+ border:1px solid #b8975d;outline:1px solid #c59a4d52;outline-offset:-7px;max-height:96dvh;
+ overflow:auto;overscroll-behavior:contain;border-radius:16px;padding:var(--gutter);
+ box-shadow:0 30px 90px #01030fbd;color:#ffebc2;font:clamp(13px,min(1.45vw,2.25dvh),18px)/1.35 system-ui
+}
+#motionRoom[data-chapter="1"]{--glow:237,131,112}
+#motionRoom[data-chapter="2"]{--glow:132,163,246}
+#motionRoom::backdrop{background:#010713ed;backdrop-filter:blur(7px)}
+#motionRoom button{min-width:0;min-height:2.8em;padding:.44em .8em;background:transparent;border:1px solid transparent;color:#cedae3}
+#motionRoom button[aria-pressed=true]{color:#ffe1a5;background:linear-gradient(110deg,#693f258a,#291d24ad);border-color:#e3bd746e}
+#motionRoom button:hover{border-color:#ffe09b}
+.motionTop,#motionChapters,#motionControls,#motionSteps{display:flex;align-items:center;gap:.52em}
+.motionTop{border-bottom:1px solid #b9975c70;padding-bottom:.95em}
+.motionTop h2{font:600 1.78em/1.12 Georgia,serif;white-space:nowrap}
+.motionTop form{margin:0}
+#motionChapters{margin:0 .56em 0 auto;gap:.35em}
+#motionChapters button{font:600 1em Georgia,serif;border-radius:7px}
+#motionRoom #motionClose,#motionRoom #motionToggle{border-color:#cbb07778;border-radius:50%;width:2.72em;min-height:0;height:2.72em;flex-shrink:0;display:grid;place-items:center;padding:0;color:#ffe2a5}
+.motionSplit{display:grid;grid-template-columns:minmax(12em,.78fr) 2fr;gap:1.25em;margin-top:1.08em;align-items:center}
+#motionRoster{display:grid;gap:.44em}
+#motionRoom #motionRoster button{width:100%;display:flex;justify-content:flex-start;text-align:left;white-space:normal;gap:.82em;min-height:0;padding:.6em .64em;border-radius:.6em;border-color:#90b9c02b;background-color:#111d30b3;font:600 1.02em/1.21 Georgia,serif}
+#motionRoom #motionRoster button[aria-pressed=true]{border-color:#edc477}
+#motionRoster canvas{width:3.26em;height:auto;border-radius:50%;background:#0d1423;flex-shrink:0;box-shadow:0 0 0 1px #cea5646b}
+#motionRoster button:nth-child(4){margin-top:.59em}
+#motionStage{position:relative;isolation:isolate;min-height:0;display:grid;place-items:center;border-radius:10px;
+ background:radial-gradient(ellipse at center,rgba(var(--glow),.17),transparent 70%),#091623;border:1px solid #aec4ba38;overflow:hidden}
+#motionStage:before{position:absolute;content:'';inset:4% 0;background:url(astrolabe.svg) center/contain no-repeat;opacity:.24;z-index:-1}
+#motionCanvas{display:block;width:100%;height:clamp(238px,45dvh,425px);object-fit:contain}
+#motionClass{display:block;font-weight:560;font-size:.82em;color:#c9dee9}
+.motionCaption{position:absolute;left:1.08em;bottom:.9em;max-width:75%;text-shadow:0 1px 3px #030716,0 1px 4px #030716}
+#motionName{font:600 1.44em/1.1 Georgia;color:#ffe6b0;margin-top:.14em}
+#motionControls{margin-top:.75em;gap:.75em}
+#motionSlow{min-height:2.45em!important;font-size:.9em}
+#motionTime{display:block;min-width:0;flex:auto;accent-color:#ffce7e;cursor:ew-resize;min-height:30px}
+#motionToggle[data-playing=true] .playMove,#motionToggle[data-playing=false] .pauseMove{display:none}
+#motionSteps{margin-top:.67em;justify-content:space-between;gap:.18em}
+#motionRoom #motionSteps button{padding:.43em .19em;font-size:.88em;border-radius:.42em;flex:1;white-space:normal;line-height:1.23}
+@media(max-width:720px) and (max-aspect-ratio:5/4){
+ #motionRoom{padding:1.15em .98em;width:96vw}
+ .motionTop{flex-wrap:wrap;gap:.38em;padding-bottom:.5em}
+ .motionTop form{order:1;margin-left:auto}
+ #motionChapters{order:2;flex-basis:100%;margin:0;justify-content:space-between}
+ #motionChapters button{flex:auto;padding:.44em .3em}
+ .motionSplit{grid-template-columns:minmax(0,1fr);margin-top:.82em;gap:.72em}
+ #motionRoster{grid-template-columns:repeat(5,minmax(0,1fr));gap:.23em}
+ #motionRoom #motionRoster button{justify-content:center;display:block;margin-top:0;padding:.25em;border-radius:8px}
+ #motionRoster canvas{width:100%;box-shadow:none}
+ #motionRoster span{display:none}
+ #motionCanvas{height:clamp(195px,37dvh,365px);width:100%;max-width:100%}
+ #motionStage{padding-bottom:3.6em}
+ #motionStage:before{bottom:3.6em}
+ .motionCaption{text-align:center;max-width:none;right:.4em;left:.4em}
+ #motionRoom #motionSteps button{font-size:.91em;min-height:3.34em}
+}
+@media(min-aspect-ratio:5/4) and (max-height:560px){
+ #motionRoom{padding:1em 1.3em;width:min(97vw,900px);max-height:98dvh;font-size:clamp(11px,3.05dvh,15px)}
+ .motionTop{padding-bottom:.46em}
+ .motionTop h2{font-size:1.52em}
+ .motionSplit{margin-top:.52em;gap:1em;grid-template-columns:30% 1fr}
+ #motionRoom #motionRoster button{padding:.32em .42em;gap:.55em;font-size:1em}
+ #motionRoster canvas{width:3em}
+ #motionRoster button:nth-child(4){margin-top:.16em}
+ #motionCanvas{height:54dvh}
+ #motionControls{margin-top:.34em}#motionSteps{margin-top:.21em}
+ .motionCaption{left:.7em;bottom:.59em;max-width:40%}
+ #motionName{font-size:1.14em}
+}
+
+@media(max-width:355px) and (max-height:600px){
+ #motionRoom .motionTop{padding-bottom:.24em}
+ #motionRoom #motionCanvas{height:34dvh}
+}
