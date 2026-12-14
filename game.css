@@ -278,7 +278,7 @@ body[data-control=touch] #stage{touch-action:none}
 #journal h2{font-size:2.21em}
 #tabs,#train{display:flex;justify-content:center;gap:.5em;margin:1em auto}
 #journal button{min-height:39px;font-size:.96em}
-#tabs button[aria-pressed=true],#moves button[aria-pressed=true],#pieces button[aria-pressed=true]{border-color:#ffd47b;color:#ffe8bb;background:#56372d}
+#tabs button[aria-pressed=true],#moves button[aria-pressed=true]{border-color:#ffd47b;color:#ffe8bb;background:#56372d}
 .explain{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:1em;margin:1.25em 0 1em}
 #demo{width:100%;background:#123442;border-radius:.71em;display:block}
 #moves{display:grid;gap:.43em}
@@ -287,11 +287,6 @@ body[data-control=touch] #stage{touch-action:none}
 #meters,#advice,#secret{font-size:.96em;text-wrap:pretty;line-height:1.55;text-align:left;margin:.4em 0;color:#c5d7ec}
 #advice{color:var(--jade)}
 #train{margin-bottom:0}
-#pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin:1.3em 0}
-#pieces button{border-radius:.7em;padding:.9em .3em;white-space:normal;color:#ccc3b7}
-#pieces .found{color:#ffd792;background:#133544}
-#clue{padding:1em 0;border-block:1px solid #ffdb893d;margin:1em 0}
-#clue h3{color:var(--gold);margin-bottom:.41em}
 @media(max-aspect-ratio:5/4){
  [data-state=menu] #world,[data-state=route] #world{position:absolute;inset:0;aspect-ratio:auto}
  [data-state=menu] #stage,[data-state=route] #stage{object-fit:cover}
@@ -324,8 +319,7 @@ body[data-control=touch] #stage{touch-action:none}
  #journal h2{font-size:1.8em}#journal button{min-height:40px}
  .explain{grid-template-columns:1fr;gap:.7em;margin-top:0}
  #tabs button,#train button{padding:.44em .74em;min-width:0}
- #demo{width:min(87%,30svh);margin:auto}#pieces{gap:.35em}
- #pieces button{font-size:.81em}
+ #demo{width:min(87%,30svh);margin:auto}
 }
 @media(prefers-reduced-motion:reduce){.cover:after{animation:none;display:none}}
 
@@ -754,4 +748,150 @@ body[data-state=play] #foe[data-guard=open]::after{
  #foesList button{font-size:.95em}
  .keepsakes{padding-top:.58em;margin-top:.69em;gap:.6em}
  #rewards button{font-size:.81em;min-height:34px}
+}
+/* An's cabinet of relics. Each shelf belongs to one illustration in the book. */
+.diaryHeading .bookSigil{display:none}
+#closeDiary svg{width:1.25em;height:1.25em}
+#journal.reliquary{
+ --inset:clamp(14px,2.4vw,34px);--shelf:clamp(86px,min(11.9vw,17.8dvh),159px);
+ width:min(95vw,1100px);max-width:none;max-height:96dvh;padding:0;
+ color:#fff0c8;outline:1px solid #e4bf714f;outline-offset:-7px;
+ border:1px solid #b79153;border-radius:17px;
+ background:radial-gradient(ellipse at 7% 6%,#28494982,transparent 64%),linear-gradient(125deg,#0e232e,#0b1629 66%,#17172d);
+ font-size:clamp(13px,min(1.48vw,2.27dvh),18px);overflow:auto;overscroll-behavior:contain;
+ box-shadow:0 30px 90px #010411c9,inset 0 0 62px #00051a88
+}
+#journal.reliquary::backdrop{background:#040715e6;backdrop-filter:blur(7px)}
+#journal.reliquary .diaryHeading{
+ margin:0 var(--inset);display:flex;align-items:center;gap:.8em;
+ padding:1.23em 3.6em .9em 0;border-bottom:1px solid #ba985f59
+}
+#journal.reliquary #diaryTitle{font:600 2.32em/1.1 Georgia,serif;color:#ffebbc;letter-spacing:-.025em;white-space:nowrap}
+.reliquary .diaryHeading .bookSigil{display:block;width:3.45em;height:3.45em;filter:drop-shadow(0 0 9px #ffaf4844)}
+.reliquary #diaryCap{order:2;margin:0 0 0 auto;display:flex;align-items:center;gap:.7em;color:#c6d6d8;font-size:.91em;font-weight:500;white-space:nowrap}
+.reliquary #diaryCap strong{font:600 1.62em/1 Georgia,serif;color:#ffda89;font-variant-numeric:lining-nums}
+#journal.reliquary #closeDiary{top:1.85em;right:var(--inset);width:2.5em;height:2.5em;min-width:36px;min-height:36px;border:1px solid #bba17285;background:#0b182fa3;color:#ffdd99;z-index:1}
+#journal.reliquary #closeDiary:hover{background:#37404a}
+#traces{margin:1.2em var(--inset) 0;display:grid;grid-template-columns:1.19fr 1fr;gap:1.18em 2.1em;align-items:stretch}
+#pieces{display:grid;align-content:center;gap:.62em;min-width:0}
+#traces [data-region="0"]{--accent:119,219,161;--scene:url(giong.webp)}
+#traces [data-region="1"]{--accent:241,141,80;--scene:url(bingu.webp)}
+#traces [data-region="2"]{--accent:110,180,250;--scene:url(neri.webp)}
+.traceRow{display:grid;grid-template-columns:1.04fr repeat(3,1fr);gap:.52em;height:var(--shelf)}
+.traceChapter{font:600 .99em/1.18 Georgia,serif;display:flex;align-items:flex-end;justify-content:center;text-shadow:0 1px 5px #000,0 1px 2px #000;color:#ffebba;
+ background:linear-gradient(0deg,#071121 1%,#060b17b5 18%,transparent 56%),var(--scene) center 36%/cover;
+ border:1px solid rgba(var(--accent),.36);border-radius:7px 2px 2px 7px;padding:.65em .22em;text-wrap:balance
+}
+#journal #pieces button{
+ position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.21em;min-height:0;padding:.34em .12em;height:100%;
+ border:1px solid #8aa6b23b;box-shadow:inset 0 0 14px #02081794;
+ background:radial-gradient(ellipse at 50% 40%,rgba(var(--accent),.08),transparent 73%),#091526;
+ border-radius:5px;font:550 .86em/1.13 system-ui,sans-serif;letter-spacing:-.012em;white-space:normal;text-wrap:balance;
+}
+#journal #pieces .found{
+ color:#ffedc9;background:radial-gradient(ellipse at 50% 50%,rgba(var(--accent),.19),transparent 80%),#0f2031;
+ border-color:rgba(var(--accent),.42)
+}
+#pieces button canvas{display:block;width:80%;height:74%;object-fit:contain;min-height:0;filter:drop-shadow(0 2px 3px #0008)}
+#pieces .sealed canvas{height:66%;filter:brightness(.7) saturate(.67) drop-shadow(0 .22em .18em #0009)}
+#pieces .sealed small{position:absolute;top:.45em;left:.56em;font:500 .86em/1 Georgia,serif;color:#d4c7ab}
+#pieces .found span{padding:0 .13em .2em}
+#journal #pieces button[aria-pressed=true]{
+ color:#fff3cb;border-color:#ffe89d;
+ background:radial-gradient(ellipse at center,rgba(var(--accent),.29),transparent 76%),#413229;
+ box-shadow:inset 0 0 0 3px #382d1d,inset 0 0 0 4px #fcd47c5e,0 0 13px #ffca5b44
+}
+#journal #pieces button[aria-pressed=true]::after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(135deg,#fff4bf 0,#d79a48 49%,transparent 51%) top left,
+  linear-gradient(225deg,#fff4bf 0,#d79a48 49%,transparent 51%) top right,
+  linear-gradient(45deg,#fff4bf 0,#d79a48 49%,transparent 51%) bottom left,
+  linear-gradient(-45deg,#fff4bf 0,#d79a48 49%,transparent 51%) bottom right;
+ background-repeat:no-repeat;background-size:.82em .82em;
+}
+#pieces button.sealed[aria-pressed=true] canvas{filter:brightness(.94) saturate(.92)}
+#journal #pieces button:focus-visible{outline:2px solid #74faff;outline-offset:2px}
+@media(hover:hover){#journal #pieces button:hover{border-color:#ffe7a9;filter:brightness(1.15)}}
+#clue{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;isolation:isolate;background:radial-gradient(ellipse at 50% 32%,rgba(var(--accent),.15),transparent 67%)}
+#clue::before{content:'';position:absolute;left:-1.04em;top:2%;bottom:2%;width:1px;background:linear-gradient(#94723e00,#b58a5191 24%,#b58a5191 76%,#94723e00)}
+#relicStage{position:relative;display:grid;place-items:center;isolation:isolate;flex:1;min-height:0}
+#relicScene{display:block;position:absolute;inset:0;width:100%;height:114%;z-index:-1;object-fit:cover;opacity:.75;mask-image:radial-gradient(ellipse at 50% 46%,#000e 12%,#000a 46%,transparent 73%);pointer-events:none}
+#relicOrbit{display:grid;place-items:center;width:min(100%,calc(2.04 * var(--shelf)));aspect-ratio:1;background:radial-gradient(circle,rgba(var(--accent),.28),transparent 65%);position:relative}
+#relicOrbit::before{content:'';position:absolute;inset:0;background:url(astrolabe.svg) center/contain no-repeat;opacity:.84}
+#relicFocus{display:block;position:relative;width:68%;max-width:100%;height:auto;filter:drop-shadow(0 8px 9px #050813bd) drop-shadow(0 0 15px rgba(var(--accent),.4))}
+#clue.sealed #relicFocus{width:62%}
+.relicText{position:relative;padding:.38em .4em .5em}
+.relicText small{display:block;font-weight:570;font-size:.83em;color:rgb(var(--accent));margin-bottom:.35em;text-wrap:balance}
+#clue h3{font:600 1.85em/1.15 Georgia,serif;letter-spacing:-.02em;color:#ffe4a8;margin-bottom:.26em}
+#clue p{font-size:.97em;color:#e6edf4;line-height:1.48;text-wrap:pretty;max-width:44ch;margin:auto}
+.postscript{display:flex;align-items:center;grid-column:1/-1;gap:1em;padding:.92em 0 1.15em;border-top:1px solid #ba985f59}
+.postscript svg{width:2.7em;flex-shrink:0}
+.postscript #secret{font:italic 1.03em/1.43 Georgia,serif;color:#d9dedc;margin:0}
+@media(max-height:555px) and (min-aspect-ratio: 6/5){
+ #journal.reliquary{--inset:clamp(13px,2.2vw,24px);--shelf:clamp(60px,20.4dvh,112px);font-size:clamp(11.5px,3.25dvh,15px);max-height:98dvh}
+ #journal.reliquary .diaryHeading{padding:.76em 3.7em .35em 0}
+ .reliquary .diaryHeading .bookSigil{height:2.83em;width:2.83em}
+ #journal.reliquary #diaryTitle{font-size:1.85em}
+ #journal.reliquary #closeDiary{top:.53em}
+ #traces{margin-top:.62em;gap:.6em 1.55em}
+ #pieces,.traceRow{gap:.35em}
+ #journal #pieces button{padding:.25em .08em;font-size:.85em}
+ .traceChapter{padding:.36em .1em;font-size:.91em}
+ #clue::before{left:-.78em}
+ #relicOrbit{width:min(100%,calc(1.73 * var(--shelf)))}
+ .relicText{padding:.22em 0}
+ #clue h3{font-size:1.56em}
+ #clue p{line-height:1.29;font-size:1em}
+ .postscript{padding:.4em 0 .7em;gap:.65em}
+ .postscript svg{width:2.15em}
+ .postscript #secret{font-size:1em;line-height:1.26}
+}
+@media(max-width:720px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 4/5){
+ #journal.reliquary{--inset:clamp(13px,3.9vw,25px);--shelf:clamp(73px,min(21vw,12.3dvh),130px);width:min(96vw,670px);font-size:clamp(13px,3.64vw,18px)}
+ #journal.reliquary .diaryHeading{padding:1.04em 3em .57em 0;gap:.5em}
+ .reliquary .diaryHeading .bookSigil{width:2.78em;height:2.78em}
+ #journal.reliquary #diaryTitle{font-size:1.79em}
+ #journal.reliquary #closeDiary{top:.94em;width:2.65em;height:2.65em}
+ .reliquary #diaryCap{font-size:.85em;gap:.4em}
+ .reliquary #diaryCap strong{font-size:1.47em}
+ #traces{grid-template-columns:1fr;gap:.73em;margin-top:.76em}
+ #pieces,.traceRow{gap:.37em}
+ #clue{grid-row:1}
+ #relicOrbit{width:min(90%,clamp(136px,24dvh,285px))}
+ .relicText{padding:.18em 0 .27em;min-height:8.45em;display:flex;flex-direction:column;justify-content:flex-start}
+ #clue h3{font-size:1.63em}
+ #clue p{margin:0 auto;line-height:1.41;font-size:1em}
+ #clue::before{display:none}
+ #journal #pieces button{padding:.19em .1em;font-size:.78em}
+ .traceChapter{font-size:.94em;padding:.39em .12em}
+ .postscript{gap:.64em;padding:.6em 0 1em}
+ .postscript svg{width:2.1em}
+ .postscript #secret{line-height:1.32;font-size:1em}
+}
+@media(max-width:365px){.reliquary .diaryHeading .bookSigil{width:2.18em;height:2.18em}#journal.reliquary #diaryTitle{font-size:1.47em}.reliquary #diaryCap{font-size:.77em}}
+@media(prefers-reduced-motion:reduce){#journal #pieces button{transition:none;transform:none}}
+.quiet #journal #pieces button{transition:none;transform:none}
+@media(min-aspect-ratio:6/5) and (max-height:355px){
+ #journal.reliquary{--shelf:clamp(57px,19dvh,67px)}
+ #traces{gap:.32em 1.42em}
+ #relicOrbit{width:calc(1.62 * var(--shelf))}
+ #clue p{font-size:.98em}
+ .postscript{padding:.25em 0 .63em}
+}
+@media(max-aspect-ratio:6/5) and (max-height:735px) and (max-width:720px),
+      (min-width:510px) and (max-width:720px) and (max-aspect-ratio:6/5) and (max-height:950px){
+ #journal.reliquary{--shelf:clamp(65px,11.6dvh,109px);font-size:clamp(12.8px,2dvh,16px)}
+ #journal.reliquary .diaryHeading{padding:.84em 3.33em .53em 0}
+ #journal.reliquary #closeDiary{top:.74em}
+ #traces{gap:.53em;margin-top:.58em}
+ #clue{display:grid;grid-template-columns:.9fr 1.4fr;align-items:center;gap:.64em;min-height:11.8em}
+ #relicOrbit{width:100%}
+ #relicScene{height:100%}
+ .relicText{min-height:0;text-align:left;padding:.12em 0}
+ #clue h3{font-size:1.36em}
+ #clue p{font-size:.96em;line-height:1.34}
+ .postscript{gap:.42em}
+ .postscript #secret{line-height:1.23}
+ .postscript svg{width:1.7em}
 }

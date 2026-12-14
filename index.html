@@ -6,7 +6,7 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=09d685e0f3ea">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=05becdacbd41">
 </head>
 <body data-state="loading">
 <div id="safeFrame" aria-hidden="true"></div>
@@ -58,7 +58,7 @@
   <div id="paper"><div id="chapters" aria-live="polite"></div></div>
   <nav class="navbook" aria-label="Lật trang"><button id="prev" aria-label="Trang trước">‹</button>
    <span id="pageNo"></span><button id="next" aria-label="Trang sau">›</button></nav>
-  <button id="margins">✧　Dấu tích</button>
+  <button id="margins">Dấu tích</button>
 </div></section>
 <aside id="preview" hidden aria-label="Theo dõi cử chỉ">
  <div class="cameraTop">
@@ -124,8 +124,17 @@
  <div class="keepsakes"><div><b>Vệt sáng</b><small id="unlockPrize"></small></div><div id="rewards"></div></div>
 </dialog>
 <dialog id="journal" aria-labelledby="diaryTitle">
- <form method="dialog"><button aria-label="Đóng" id="closeDiary">×</button></form>
- <p class="chapter" id="diaryCap"></p><h2 id="diaryTitle"></h2>
+ <form method="dialog"><button aria-label="Đóng" id="closeDiary"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M22 6L6 22"/></svg></button></form>
+ <div class="diaryHeading">
+  <svg class="bookSigil" aria-hidden="true" viewBox="0 0 72 68" fill="none">
+   <defs><linearGradient id="leafGold" x2="0" y2="1"><stop stop-color="#fff7cb"/><stop offset=".56" stop-color="#f7c775"/><stop offset="1" stop-color="#b37840"/></linearGradient></defs>
+   <g stroke="url(#leafGold)" stroke-width="1.5"><path d="M9 36A27 27 0 0 1 63 36M14 36A22 22 0 0 1 58 36" opacity=".6" stroke-dasharray="2 3"/>
+   <path d="M3 33V53Q22 50 36 61Q50 50 69 53V33M6 30V49Q21 47 36 59Q51 47 66 49V30M10 27V45Q27 45 36 57Q45 45 62 45V27Q47 27 36 43Q25 27 10 27Z" fill="#153840"/>
+   <path d="M36 43V57M14 33Q24 33 32 43M58 33Q48 33 40 43M14 38Q24 38 32 48M58 38Q48 38 40 48"/></g>
+   <path fill="url(#leafGold)" d="M40 8A13 13 0 1 0 50 24A12 12 0 0 1 40 8M47 8Q47 15 54 16Q47 17 47 24Q46 17 40 16Q46 15 47 8M36 56L40 61L36 66L32 61Z"/>
+  </svg>
+  <p class="chapter" id="diaryCap"></p><h2 id="diaryTitle"></h2>
+ </div>
  <div id="guideBody">
   <nav id="tabs" aria-label="Cách điều khiển"><button data-tab="hand">Camera</button><button data-tab="key">Bàn phím</button><button data-tab="touch">Cảm ứng</button></nav>
   <button id="guideSkills">✦　Kỹ năng &amp; cách dùng　›</button>
@@ -136,7 +145,20 @@
   <p id="advice"></p><p id="meters"></p>
  <div id="train"><button class="gold" id="trainRoad">Tập chạy</button><button id="trainBoss">Tập đối đầu</button></div>
  </div>
- <div id="traces"><div id="pieces"></div><div id="clue"><h3></h3><p></p></div><p id="secret"></p></div>
+ <div id="traces">
+  <div id="pieces" aria-label="Chín dấu tích theo chương" role="group"></div>
+  <section id="clue" aria-live="polite" aria-atomic="true">
+   <div id="relicStage" aria-hidden="true">
+    <canvas id="relicScene" width="800" height="450"></canvas>
+    <div id="relicOrbit"><canvas id="relicFocus" width="510" height="510"></canvas></div>
+   </div>
+   <div class="relicText"><small id="relicPlace"></small><h3></h3><p></p></div>
+  </section>
+  <div class="postscript">
+   <svg aria-hidden="true" viewBox="0 0 60 56"><path d="M6 52Q17 41 47 10M14 43Q21 39 32 36L34 32L36 34Q41 32 44 26L39 26L46 23Q52 12 55 3Q36 8 30 15L29 22L27 18Q18 25 14 43Z" stroke="#d4a767" fill="#805431" stroke-width="1.7"/><path d="M6 52Q17 41 48 10M18 44Q29 41 35 44Q40 47 33 49T44 49L53 47" stroke="#f5d892" stroke-width="1.5" fill="none"/></svg>
+   <p id="secret"></p>
+  </div>
+ </div>
 </dialog>
 <dialog id="codex" aria-labelledby="codexTitle">
  <form method="dialog"><button aria-label="Đóng kỹ năng" class="closeSkills">×</button></form>
@@ -154,5 +176,5 @@
  <div id="practiceLine"><button class="gold" id="tryHero">Tập với Gióng</button><button id="returnSkills">Quay lại</button></div>
 </dialog>
 <audio id="score" src="book.m4a" preload="none"></audio>
-<script src="game.js?v=330a22715135"></script>
+<script src="game.js?v=ecca7d234eb3"></script>
 </body></html>
