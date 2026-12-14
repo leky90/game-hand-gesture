@@ -6,9 +6,10 @@
 <meta name="description" content="Theo chân An mở cuốn sách bí ẩn để hóa thân thành Thánh Gióng, Bingu và Neri.">
 <meta name="theme-color" content="#070e26">
 <meta name="tracker" content="hand-worker.js?v=9567f3f77d83">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=cfe4b00c5245">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="game.css?v=e56d6bf52fcf">
 </head>
 <body data-state="loading">
+<div id="safeFrame" aria-hidden="true"></div>
 <main id="theatre">
 <div id="world">
 <canvas id="stage" width="1600" height="900" aria-label="An và ba thế giới trong cuốn sách bí ẩn"></canvas>
@@ -49,7 +50,7 @@
   <button data-way="key"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M5 12h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2m3.2 0h.2M8 15h8"/></svg>Bàn phím</button>
   <button data-way="touch"><svg viewBox="0 0 24 24"><path d="M8 14V5a1.6 1.6 0 0 1 3.2 0v6l6 1q3 .5 3 3l-1 6H9l-5-5q-1.8-2.8 1.2-3L8 15M4 7a6 6 0 0 1 12 0"/></svg>Cảm ứng</button>
  </div>
- <small>Camera chỉ bật khi bạn chọn. Hình ảnh được xử lý trên thiết bị, không ghi hình hay thu âm.</small>
+ <small>Chơi camera bằng một tay. Xoay ngang và đặt máy cố định trước mặt. Nhận diện ngay trên máy, không ghi hình hay thu âm.</small>
 </section>
 <section id="route" hidden>
 <div class="folios">
@@ -58,19 +59,31 @@
    <span id="pageNo"></span><button id="next" aria-label="Trang sau">›</button></nav>
   <button id="margins">✧　Dấu tích</button>
 </div></section>
-<div id="preview" hidden>
- <div id="mirror"><video id="webcam" muted playsinline></video><canvas id="bones" width="640" height="480" aria-hidden="true"></canvas></div>
- <span id="tracking"></span><button id="center">Căn lại tay</button>
-</div>
+<aside id="preview" hidden aria-label="Theo dõi cử chỉ">
+ <div class="cameraTop">
+  <span><i></i> Camera</span>
+  <button id="foldCam" aria-label="Thu gọn camera" title="Thu gọn camera"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+ </div>
+ <div id="mirror"><video id="webcam" muted playsinline></video><canvas id="bones" width="640" height="480" aria-label="Vị trí bàn tay và mốc nghỉ"></canvas></div>
+ <div id="tracking" role="status">Đang chờ camera</div>
+ <div id="readout" aria-hidden="true">
+   <div data-gesture="jump"><b>↑</b><span>Nhấc</span></div>
+   <div data-gesture="slide"><b>↓</b><span>Hạ</span></div>
+   <div data-gesture="parry"><b>✦</b><span>Nắm</span></div>
+ </div>
+ <div id="recentMove" aria-live="off"></div>
+ <div class="camActions"><button id="center">Căn lại tay</button><button id="outlineOnly" aria-pressed="false">Chỉ hiện khớp</button></div>
+</aside>
+<button id="openCam" hidden aria-label="Mở lại khung camera" title="Mở lại khung camera"><i></i><span id="miniState">Camera</span></button>
 <section id="lesson" hidden>
  <div><span id="number"></span><h3 id="goal"></h3><p id="tip"></p></div>
  <button id="skipLesson">Bỏ qua tập chơi</button>
 </section>
 <div id="touchpad" hidden><span id="touchpadLabel">Vuốt lên hoặc xuống</span><i></i></div>
 <div id="skills" hidden>
- <div id="leap" aria-label="Nhảy"><svg viewBox="0 0 40 40"><path d="M9 20 20 8l11 12M9 31l11-12 11 12"/></svg></div>
- <div id="glide" aria-label="Trượt"><svg viewBox="0 0 40 40"><path d="M7 28h26M6 22h18l-10-6 6-6 13 10-6 4"/></svg><span></span></div>
- <div id="cast" aria-label="Đánh và phản đòn"><canvas width="112" height="112"></canvas><span></span></div>
+ <div id="leap" role="button" tabindex="-1" aria-label="Nhảy"><svg viewBox="0 0 40 40"><path d="M9 20 20 8l11 12M9 31l11-12 11 12"/></svg></div>
+ <div id="glide" role="button" tabindex="-1" aria-label="Trượt"><svg viewBox="0 0 40 40"><path d="M7 28h26M6 22h18l-10-6 6-6 13 10-6 4"/></svg><span></span></div>
+ <div id="cast" role="button" tabindex="-1" aria-label="Đánh và phản đòn"><canvas width="112" height="112"></canvas><span></span></div>
  <div id="charge"><i></i><i></i><i></i><strong></strong></div>
  <aside id="arts" aria-label="Bí thuật">
   <span><canvas width="112" height="112"></canvas><b></b></span>
@@ -123,5 +136,5 @@
  <div id="practiceLine"><button class="gold" id="tryHero">Tập với Gióng</button><button id="returnSkills">Quay lại</button></div>
 </dialog>
 <audio id="score" src="book.m4a" preload="none"></audio>
-<script src="game.js?v=1302169f5b36"></script>
+<script src="game.js?v=77e0e4d508ae"></script>
 </body></html>

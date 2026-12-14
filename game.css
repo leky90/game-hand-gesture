@@ -471,3 +471,138 @@ body[data-control=touch] #stage{touch-action:none}
  #titleBlock #openSkills{margin-top:.7em;padding:.15em 0}
  #codex{max-height:98dvh;padding:1em}
 }
+/* A separate camera column leaves the entire combat corridor unobstructed.
+   The inset probe accounts for both phone cutouts and the browser bars. */
+#safeFrame{position:fixed;inset:var(--top-cut,env(safe-area-inset-top,0px)) var(--right-cut,env(safe-area-inset-right,0px)) var(--bottom-cut,env(safe-area-inset-bottom,0px)) var(--left-cut,env(safe-area-inset-left,0px));pointer-events:none;visibility:hidden}
+body.inRun{display:block;height:100dvh;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 61% 48%,#112638,#040919 80%);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.inRun #theatre{position:fixed;left:var(--play-left);top:var(--play-top);width:var(--play-width);height:var(--play-height);min-height:0;background:#071120;font-size:var(--text-size);--pad:clamp(6px,1em,19px)}
+.inRun #world{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0!important;background:linear-gradient(135deg,#131f30,#071120 60%)}
+.inRun #stage{width:100%;height:var(--art-height);top:var(--air-gap);bottom:auto}
+.inRun #shade{background:linear-gradient(#02091bf7,transparent 24%,transparent 74%,#040916dc 98%)}
+.inRun #toolbar{top:clamp(5px,.76em,15px);z-index:2;left:1.8%;right:1.4%}
+.inRun .tools{gap:.48em}
+.inRun #toolbar button{width:clamp(35px,3.2em,54px);height:clamp(35px,3.2em,54px);min-height:0;touch-action:manipulation;background:#071122bb;border-color:#eeb96288;font-size:1em}
+.inRun #toolbar button svg{width:1.55em;height:1.55em}
+.inRun #stats{font-size:1.02em;column-gap:.8em}
+.inRun #buff{font-size:.94em}
+.inRun #foe{width:26.7%;top:1.9%;right:max(18%,11.55em);font-size:1em;line-height:1.04}
+.inRun #armor{font-size:.86em}
+.inRun #progress{left:22.2%;width:25.9%;top:5.2%;font-size:1.01em}
+.inRun #pace{top:7.6%;left:35%;font-size:.9em}
+.inRun #cue{top:15%;left:50%;font-size:1.11em;max-width:70%;text-align:center;white-space:normal;line-height:1.24}
+.inRun #notice{background:#070e1fe8;top:14%;border:1px solid #efcc8766;padding:.32em .9em;line-height:1.34;font-size:1.08em;max-width:70%;width:max-content}
+.inRun #theatre:has(#cue:not([hidden])) #notice{top:24%;font-size:.96em}
+.inRun #theatre[data-tight=true] #toolbar .tools{gap:4px}
+.inRun #theatre[data-tight=true] #toolbar #full{display:none}
+.inRun #theatre[data-tight=true] #foe{right:max(15.8%,85px);width:29%;font-size:1em}
+.inRun #theatre[data-tight=true] #progress{left:24%;width:22%}
+.inRun #theatre[data-tight=true] #stats{font-size:1em;column-gap:.54em}
+.inRun #theatre[data-tight=true] #sparks{font-size:.88em}
+.inRun #theatre[data-tight=true] #hearts{font-size:1.24em}
+.inRun #theatre[data-tight=true] #cue,.inRun #theatre[data-tight=true] #notice{top:17%}
+.inRun #theatre[data-short=true] #cue,.inRun #theatre[data-short=true] #notice{top:18%}
+.inRun #theatre[data-short=true] #toolbar button{height:33px;width:33px}
+.inRun #theatre[data-short=true] #pace{top:8%}
+.inRun #theatre[data-short=true]:has(#cue:not([hidden])) #notice,.inRun #theatre[data-tight=true]:has(#cue:not([hidden])) #notice{top:27%}
+.inRun #lesson{flex-direction:row;left:3%;right:3%;width:auto;bottom:3%;padding:0;align-items:center;text-align:left}
+.inRun #lesson p{font-size:1em}
+.inRun #lesson h3{font-size:1.14em}
+.inRun #lesson #number{margin:0}
+.inRun #skipLesson{font-size:1.05em}
+.inRun #helpLine{left:50%;transform:translateX(-50%);width:max-content;max-width:56%;right:auto;text-align:center;bottom:auto;top:16%;font-size:1.01em;line-height:1.3;color:#fff5d9;background:#070b1fbc;border-radius:8px;padding:.35em .82em}
+.inRun #helpLine:empty,.inRun #theatre:has(#cue:not([hidden])) #helpLine,.inRun #theatre:has(#notice:not([hidden])) #helpLine{display:none}
+.inRun #discovery{left:50%;right:auto;top:15%;bottom:auto;transform:translateX(-50%);max-width:58%;padding:.36em .81em .36em .4em;gap:.55em;font-size:1em;z-index:1}
+.inRun #discovery canvas{width:3.14em}
+.inRun #discovery small{display:none}
+.inRun #discovery p{font-size:1em}
+.inRun #theatre:has(#discovery:not([hidden])) #cue{top:calc(15% + 4.12em)}
+.inRun #theatre:has(#discovery:not([hidden])) #notice{display:none}
+/* Two thumb clusters, with the active skills and their mode-specific bindings
+   separated from the art. Standard swipes and taps on the canvas still work. */
+.inRun #skills{width:auto;left:2.4%;right:2.4%;height:var(--rail);bottom:clamp(16px,4.3%,36px);font-size:var(--text-size);margin:0;gap:.77em;justify-content:flex-start}
+.inRun #skills>div:not(#charge){width:var(--rail);height:var(--rail);padding:2px}
+.inRun #skills #cast{order:5;margin-left:0}
+.inRun #skills #charge{order:4;gap:.46em;margin:0 .6em 0 auto}
+.inRun #skills #charge[hidden]+#arts+#chain{margin-right:auto}
+.inRun #skills #charge strong{display:none}
+.inRun #chain{order:2;font-size:1.31em;margin-left:.35em;text-align:center;min-width:2.3em}
+.inRun #skills #arts{position:absolute;inset:auto auto auto 50%;transform:translateX(-50%);display:flex;justify-content:center;gap:clamp(12px,1.67em,36px);margin:0}
+.inRun #arts>span{height:calc(var(--rail)*.86);width:calc(var(--rail)*.86);inset:auto;border-radius:50%;padding:2px}
+.inRun #arts>span::after,.inRun #skills>div[data-bind]::after{position:absolute;left:50%;top:calc(100% + 2px);bottom:auto;right:auto;transform:translateX(-50%);content:attr(data-bind);color:#ffeab6;font:600 clamp(9px,.82em,15px)/1.12 system-ui,sans-serif;letter-spacing:0;text-shadow:0 1px 3px black;white-space:nowrap;box-shadow:none;border:none;pointer-events:none}
+.inRun #arts b{position:absolute;display:none}
+.inRun #arts .dim b,.inRun #arts .active b{display:block;inset:50% auto auto 50%;transform:translate(-50%,-50%);font-size:.9em;font-weight:780;text-shadow:0 0 4px black;color:#fff;background:#071022ce;padding:.18em .28em;border-radius:.42em}
+.inRun #arts .active b{color:#97ffde}
+.inRun #arts .dim::after{color:#bdd1dc}
+.inRun #arts .active::after{color:#89ffed}
+.inRun #arts .ready{box-shadow:0 0 .84em #ffd57752}
+.inRun #skills #cast span{font-size:1.13em}
+.inRun #theatre[data-short=true] #skills{bottom:15px}
+.inRun #theatre[data-tight=true] #skills{gap:.62em}
+.inRun #theatre[data-tight=true] #arts{gap:1.38em}
+.inRun #theatre[data-tight=true] #chain{margin-left:0}
+[data-control=touch] #skills>div[role=button]{pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+[data-control=touch] #skills>div[role=button]:focus-visible{outline:3px solid #fff}
+.touchRun #skills>div[role=button]::before{inset:2px}
+.touchRun #skills>div[role=button]{min-width:44px;min-height:44px}
+.touchRun #skills #cast{min-width:49px;min-height:49px}
+.touchRun #skills #cast::after{top:calc(100% + 1px)}
+.touchRun #theatre[data-short=true] #skills{bottom:21px}
+.touchRun #skills>div[role=button]:active{box-shadow:0 0 19px #f9ca6e}
+.touchRun #theatre[data-tight=true] #cast{min-width:44px;min-height:44px}
+/* Camera is mirrored in both layers. The video may be hidden independently. */
+#preview{--hand:#72f4d8;--signal:#ffd691;color:#fff1d2;background:linear-gradient(167deg,#102b39,#11192b 62%,#080e20);box-shadow:inset 0 0 1.6em #44818e12;border:1px solid #9ad7d44d;padding:.57em}
+#preview[data-signal=ready],#openCam[data-signal=ready]{--signal:#77ffcd}
+#preview[data-signal=lost],#openCam[data-signal=lost]{--signal:#ffac78}
+.cameraTop,.cameraTop span,#readout,.camActions{display:flex;align-items:center;justify-content:center}
+.cameraTop{justify-content:space-between;padding:0 .1em 0 .3em}
+.cameraTop span{font-size:1em;font-weight:630;gap:.46em}
+.cameraTop i,#openCam i{width:.58em;height:.58em;background:var(--signal);border-radius:50%;box-shadow:0 0 .6em var(--signal);flex-shrink:0}
+#foldCam{width:32px;height:32px;min-height:0;padding:0}
+#mirror{width:100%;border-radius:.64em;background:radial-gradient(#1c4153,#0c1925);overflow:hidden;isolation:isolate;flex-shrink:1;min-height:0}
+#preview.skeleton #webcam{opacity:0}
+#bones{pointer-events:none}
+#tracking{color:var(--signal);font-size:1.02em;font-weight:650;line-height:1.2;min-height:2.45em;display:grid;place-items:center;padding:0 .15em;text-wrap:balance}
+#readout{width:100%;gap:.18em}
+#readout div{flex:1;color:#d6e4ea;border-radius:.58em;border:1px solid #78cec127;padding:.38em .07em;transition:background .12s}
+#readout b{font-size:1.3em;display:block;line-height:1.05;color:var(--hand)}
+#readout span{font-size:.94em;line-height:1.3}
+#preview[data-command=jump] [data-gesture=jump],#preview[data-command=slide] [data-gesture=slide],#preview[data-command=parry] [data-gesture=parry]{background:#215451;border-color:#9bffdf;color:white}
+#recentMove{color:#ffda8b;min-height:1.65em;font-weight:660;line-height:1.5;text-wrap:balance}
+.camActions{flex-direction:column;width:100%;gap:.5em}
+#preview .camActions button{width:100%;min-height:clamp(34px,3.1em,49px);font-size:1em;font-weight:600;text-decoration:none;padding:.52em .2em;border:1px solid #7fb3c250;border-radius:.63em;background:#142c40;color:#efefd8}
+#preview #center{background:#ffd486;color:#36200c;border-color:#ffeba3}
+#preview #outlineOnly[aria-pressed=true]{color:var(--hand);border-color:var(--hand)}
+.docked #preview{position:absolute;left:calc(100% + var(--gutter));top:0;bottom:0;height:100%;width:var(--panel);margin:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:.45em;font-size:clamp(10px,min(calc(var(--panel)*.084),calc(var(--play-height)*.034)),18px)}
+.docked #mirror{max-height:36%;margin:0}
+.docked #theatre[data-short=true] #preview{gap:.23em;padding:.4em}
+.docked #theatre[data-short=true] #readout{display:none}
+.docked #theatre[data-short=true] #tracking{min-height:1.5em}
+#openCam{position:absolute;left:1.7%;top:16%;width:max-content;max-width:18%;background:#0d2536dc;white-space:normal;font-size:1em;padding:.45em .7em;min-height:36px;line-height:1.2;--signal:#ffe6a0;z-index:2}
+@media(max-aspect-ratio:5/4){
+ #preview{width:min(94vw,490px);display:grid;grid-template-columns:1.25fr 1fr;gap:.35em .8em;align-items:center;font-size:clamp(12px,3.4vw,16px);margin:.8em auto .3em;position:relative}
+ .cameraTop{justify-content:center}
+ #mirror{grid-column:1;grid-row:1/5;aspect-ratio:var(--ratio,1.333);max-height:27dvh;margin:0}
+ #readout{display:none}
+ #tracking{min-height:1.7em}
+ .camActions{gap:.4em}
+ #recentMove{grid-row:3;grid-column:2;min-height:1em}
+ #preview .camActions button{min-height:36px}
+}
+@media(max-height:285px) and (orientation:landscape){
+ .docked #preview{padding:.2em .4em}
+ .docked #recentMove:empty{display:none}
+ .docked #theatre[data-short=true] #mirror{max-height:31%}
+}
+.minimalCam #preview{opacity:0;overflow:hidden;pointer-events:none;position:absolute;inset:0 auto auto 0;width:1px;height:1px;border:0;padding:0}
+body[data-state=modal] #stage{object-fit:cover}
+.inRun #theatre[data-tight=true] #stats{column-gap:.42em}
+[data-state=tutor] #skills #cast,[data-state=tutor] #skills #chain,[data-state=tutor] #skills #arts{display:none}
+.touchRun[data-state=tutor] #lesson{left:calc(4% + 2.55 * var(--rail));right:2%}
+.inRun #theatre[data-short=true] #lesson #number{font-size:.88em;margin:0}
+.inRun #theatre[data-short=true] #lesson p{font-size:1em}
+.inRun #theatre[data-tight=true] #skipLesson{min-height:35px;padding:.45em .83em}
+@media(orientation:landscape) and (max-height:450px){
+ [data-state=menu] #theatre,[data-state=route] #theatre,[data-state=choose] #theatre{width:min(calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.7777778))}
+}
+.minimalCam #preview>:not(#mirror){display:none}
+.minimalCam #preview #mirror{height:1px;width:1px}
